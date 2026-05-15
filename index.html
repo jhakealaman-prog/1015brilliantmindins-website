@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <link rel="website icon" type="png" href="1015.png">
+ 
+  <title>1015 Brilliant Minds Inc.</title>
+  <style>
+    :root {
+      --bg: #e19b89;
+      --bg-dark: #2c2a29;
+      --panel: rgba(255, 255, 255, 0.96);
+      --panel-dark: rgba(248, 244, 239, 0.92);
+      --text: #000;
+      --text-light: #000;
+      --text-dark: #000;
+      --accent: rgb(200, 8, 21);
+      --accent-strong: rgb(165, 7, 18);
+      --border: rgba(74, 61, 48, 0.12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color:rgb(244, 244, 252);
+      color: var(--text);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+
+ 
+
+    .top-banner .page {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 0;
+    }
+
+    .top-banner-info {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .top-banner-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .top-banner-item span {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-banner-item div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-banner-item span:first-child {
+      color: #ff6b6b;
+    }
+
+    .top-banner-item div span {
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .top-banner-item strong {
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    header {
+      padding: 24px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 30%, #f7e4c0 0%, #c39f54 45%, #8c6b35 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      color: #412b1c;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .brand-logo img {
+      width: auto;
+      height: 36px;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .request-assistance {
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .request-assistance:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero {
+      position: relative;
+      margin: 32px auto 24px;
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 64px 48px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-slide {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      min-height: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.1);
+      display: grid;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-slide .slide-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-slide .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .hero-slide .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-slide .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+      pointer-events: none;
+    }
+
+    .hero-slide .slide-controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .hero-slide .slide-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+      font-size: 1.45rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-slide .slide-arrow:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .hero-slide .slide-pill {
+      display: none;
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--text-dark);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+      
+
+    .hero-copy .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(220, 200, 160, 0.18);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 4vw, 5rem);
+      margin: 0;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      max-width: 10ch;
+      color: var(--text);
+    }
+
+    .hero-copy h1 strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hero-copy p {
+      max-width: 700px;
+      margin: 24px 0 0;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-light);
+    }
+
+    .hero-copy .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions button,
+    .hero-actions .secondary {
+      border: none;
+      border-radius: 14px;
+      padding: 16px 24px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-actions button {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(133, 88, 24, 0.2);
+    }
+
+    .hero-actions .secondary {
+      background: rgba(255,255,255,0.72);
+      color: var(--text);
+      border: 1px solid rgba(74, 61, 48, 0.12);
+    }
+
+    .hero-panel {
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 20px;
+      min-height: 560px;
+      align-content: start;
+    }
+
+    .hero-panel h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,241,232,0.82);
+    }
+
+    .hero-panel,
+    .small-card,
+    .info-panel,
+    .testimonial,
+    .contact-card,
+    .contact-form,
+    .step-item {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 18px 18px 18px 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: center;
+    }
+
+    .step-index {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .step-item h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .step-item p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: rgba(247,241,232,0.72);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .cta-row button,
+    .cta-row .secondary {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta-row button {
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    .cta-row .secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-light);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 56px auto 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      color: var(--text-light);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--text);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card.dark {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .apply-button {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .apply-button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .apply-button:hover,
+    .apply-button.primary:hover {
+      transform: translateY(-1px);
+      background: var(--accent-strong);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .card p {
+      margin: 14px 0 0;
+      line-height: 1.8;
+      color: inherit;
+    }
+
+    .small-card {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .small-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .small-card p {
+      margin: 0;
+      color: #5c4a36;
+    }
+
+    .stacked-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-panel {
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-panel h3 {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5f4b3e;
+    }
+
+    .info-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .info-item span {
+      font-size: 0.9rem;
+      color: rgba(247, 241, 232, 0.7);
+    }
+
+    .info-item strong {
+      font-size: 0.98rem;
+      color: var(--text-light);
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(244, 201, 112, 0.08);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .testimonial {
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .testimonial-author {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #d9c19b;
+      display: grid;
+      place-items: center;
+      color: #4f3b2b;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-author div {
+      line-height: 1.35;
+    }
+
+    .testimonial-author strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .testimonial-author small {
+      color: #7a664f;
+    }
+
+    .testimonial p {
+      margin: 0;
+      color: #5d4c3d;
+      line-height: 1.9;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-card,
+    .contact-form {
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+
+    .contact-card .info-card {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card .info-card span {
+      display: block;
+      color: red;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-card .info-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text-light);
+    }
+
+    .map {
+      height: 320px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(244, 201, 112, 0.14) 0%, rgba(183, 157, 114, 0.12) 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map::before {
+      content: "Map preview";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(45, 29, 17, 0.74);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.4;
+    }
+
+    .contact-form form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.95rem;
+      color: red;
+      font-weight: 700;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(41, 25, 14, 0.16);
+      background: rgba(255,255,255,0.92);
+      color: #3f2d25;
+      padding: 16px 18px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(207, 161, 73, 0.12);
+    }
+
+    .field-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      margin-top: 8px;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bg-dark);
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 52px;
+      display: grid;
+      gap: 22px;
+      padding: 30px 0 10px;
+      color: #fff;
+      background-color: rgb(200, 8, 21);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 14px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: #fff;
+      line-height: 1.8;
+    }
+
+    .quick-links a {
+      display: block;
+      text-decoration: none;
+      color: #fff;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .footer-contact strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .top-button,
+    .chat-button {
+      position: fixed;
+      right: 26px;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(244, 201, 112, 0.14);
+      color: var(--bg-dark);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 20;
+    }
+
+    .top-button:hover,
+    .chat-button:hover {
+      transform: translateY(-2px);
+      background: #392719;
+    }
+
+    .top-button {
+      bottom: 104px;
+    }
+
+    .chat-button {
+      bottom: 24px;
+    }
+
+    .notification-dot {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f7d26c;
+      box-shadow: 0 0 0 6px rgba(247, 210, 108, 0.18);
+    }
+
+    @media (max-width: 1040px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel,
+      .contact-grid {
+        min-height: auto;
+      }
+
+      .grid-3,
+      .poster-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card:hover,
+    .small-card:hover,
+    .hero-panel:hover,
+    .card:hover,
+    .small-card:hover,
+    .info-panel:hover,
+    .testimonial:hover,
+    .contact-card:hover,
+    .contact-form:hover,
+    .poster-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100%, calc(100% - 20px));
+      }
+
+      .top-banner .page {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .top-banner-info {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .top-banner-item {
+        font-size: 0.85rem;
+      }
+
+      .request-assistance {
+        width: 100%;
+      }
+
+      .hero-copy h1 {
+        font-size: 3.6rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .top-button,
+      .chat-button {
+        right: 16px;
+      }
+    }
+    .jek {
+        background-color: rgb(174,12,0);
+    }
+    img {
+      border-radius:20px;
+    }
+    
+  </style>
+</head>
+<body>
+    <div class="jek">
+  
+  <div class="page">
+    <header>
+      <a class="brand">
+        <span class="brand-logo"><img src="1015.png" alt="1015 Brilliant Minds logo"></span>
+        <div>
+          <div style="font-weight:800;letter-spacing:0.04em;">1015 Brilliant Minds Inc.</div>
+          <div style="font-size:0.92rem;color:rgba(247,241,232,0.78);">Manpower Corporation</div>
+        </div>
+      </a>
+      
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#deployment">Deployment</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+    </header>
+
+</div> 
+</div>
+    
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Discover Your Dream Job Abroad!</div>
+          <h1>Let's embark on this <strong style="color: red;">Journey Together</strong></h1>
+          <p>Explore the possibilities with 1015 Brilliant Minds Inc. and let us be your strategic
+partner. We invite you to discover how we can unlock the full potential of your
+journey.</p>
+          <div class="hero-actions">
+            <button data-target="#contact">Apply Now</button>
+            <a class="secondary" href="#about">About the Agency</a>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div class="slide-wrapper">
+            <img src="h1.jpg" alt="Hero journey slide 1" class="slide active" />
+            <img src="h2.jpg" alt="Hero journey slide 2" class="slide" />
+            <img src="h3.jpg" alt="Hero journey slide 3" class="slide" />
+            <img src="h4.jpg" alt="Hero journey slide 4" class="slide" />
+            <div class="slide-overlay"></div>
+          </div>
+          <div class="slide-controls">
+            <button class="slide-arrow prev" aria-label="Previous slide">‹</button>
+            <button class="slide-arrow next" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">About us</span>
+            <h2>Professional recruitment with a human first approach.</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1.4fr 0.8fr;">
+          <div style="display:grid;gap:20px;">
+            <div class="small-card">
+              <strong>Integrity & Compliance</strong>
+              <p>At 1015 Brilliant Minds, we are more than just a recruitment agency; we are a bridge to endless opportunities for Filipino talents who aspire to work abroad. Accredited by the Philippine Overseas Employment Administration (POEA), we specialize in connecting skilled individuals with reputable international employers across various industries.
+
+</p>
+            </div>
+            <div class="small-card">
+              <strong>Our Partnership</strong>
+              <p>We are proud to partner with esteemed employers worldwide who share our vision of harnessing Filipino talent. Through these partnerships, we facilitate mutually beneficial collaborations that drive organizational growth and individual advancement.</p>
+            </div>
+            <div class="small-card">
+              <strong>Why 1015?</strong>
+              <p>Expertise: With years of experience in the recruitment industry and in-depth knowledge of international labor markets, we are well-equipped to navigate the complexities of overseas employment.
+
+Ethical Practices: We adhere to the highest ethical standards in all our dealings, ensuring transparency, fairness, and integrity throughout the recruitment process.
+
+Personalized Service: We understand that each candidate and employer is unique, which is why we provide personalized support and guidance tailored to individual needs.
+
+Continuous Support: Our commitment doesn't end with placement. We provide ongoing support to both candidates and employers, fostering long-term relationships built on trust and mutual success.
+
+</p>
+            </div>
+          </div>
+          <div class="info-panel">
+            <div class="info-panel-content">
+              <h3>Company Details</h3>
+              <div class="info-row">
+                <div class="info-item">
+                 <img src="office-building.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                    
+                    <strong>1015 Brilliant Minds Inc.</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="placeholder.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="communication.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>brilliantmindsinc1015@gmail.com</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="tik-tok.png" alt="TikTok icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015_brilliantmindsinc</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="facebook.png" alt="Facebook icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015 Brilliant Minds Inc.</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="instagram.png" alt="Instagram icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015brilliantmindsinc</strong>
+                  </div>
+                </div>
+                 <div class="info-item">
+                  <img src="telephone.png" alt="Phone icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>0926 061 6965</strong>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Our values</span>
+            <h2>Your success starts with clear, honest guidance.</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1.4fr 0.8fr;">
+          <div class="card dark">
+            <h3>Our Values</h3>
+            <p>Our mission is simple yet profound: to empower Filipino professionals to realize their dreams of international employment while providing unparalleled service to our clients and partners. We believe in creating win-win scenarios where both job seekers and employers thrive.</p>
+          </div>
+          <div class="card dark">
+            <h3>Commitment to Excellence</h3>
+            <p>With a commitment to excellence ingrained in our ethos, we meticulously match candidates with positions that align with their skills, qualifications, and aspirations. Our rigorous screening process ensures that both employers and job seekers find the perfect fit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="deployment">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Deployment tracks</span>
+            <h2>Current deployment categories</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card dark">
+            <img src="con1.png" />
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>Domestic Helper</h3>
+            <p>Processing & guidance for qualified applicants.</p>
+            
+            <button class="apply-button primary" type="button" data-target="#contact">Apply Now</button>
+          </div>
+          <div class="card dark">
+            <img src="con2.png" alt="Skilled professionals" />
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>CCTV Operator</h3>
+            <p>Verified roles across technical and professional fields.</p>
+            <button class="apply-button" type="button" data-target="#contact">Apply Now</button>
+          </div>
+          <div class="card dark">
+            <img src="con3.png" alt="Skilled workers" />
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>Cleaners</h3>
+            <p>Construction and trade roles.</p>
+            <br>
+            <button class="apply-button" type="button" data-target="#contact">Apply Now</button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section>
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Success Stories</span>
+            <h2>Real journeys start with one inquiry.</h2>
+          </div>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">J</span>
+              <div>
+                <strong>Joel Barbero</strong>
+                <small>Deployed • Skilled Worker</small>
+              </div>
+            </div>
+            <p>“The steps were clear and organized. I always knew what document to prepare next. The support made the process less stressful.”</p>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">M</span>
+              <div>
+                <strong>Monica Pelonio</strong>
+                <small>Job Offer • Professional</small>
+              </div>
+            </div>
+            <p>“They responded quickly and explained everything in simple terms. I appreciate the guidance and reminders.”</p>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">R</span>
+              <div>
+                <strong>Marissa Del Mundo</strong>
+                <small>Inquiry • First-time OFW</small>
+              </div>
+            </div>
+            <p>“I was new to the process, but they guided me step-by-step. Now I’m confident and ready for the next stage.”</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top: 60px;">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Contact</span>
+            <h2>Request a free consultation & inquiry.</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="info-card">
+              <span>Email</span>
+              <strong>
+brilliantmindsinc1015@gmail.com</strong>
+            </div>
+            <div class="info-card">
+              <span>Office Address</span>
+              <strong>
+Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000</strong>
+            </div>
+           <img src="b.png">
+          </div>
+          <div class="contact-form">
+            <form id="inquiryForm">
+              <div class="field-group">
+                <label style="color: black;">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@gmail.com" required />
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Preferred Role</label>
+                <select id="role" name="role" required>
+                  <option>Domestic Helper</option>
+                  <option>CCTV Operator</option>
+                  <option>Cleaners</option>
+                  
+                </select>
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Destination</label>
+                <select id="destination" name="destination" required>
+                  <option>Saudi</option>
+                  <option>UAE</option>
+                 
+                </select>
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us your experience, documents ready, and preferred timeline..." required></textarea>
+              </div>
+              <button type="submit" class="submit-button"><p style="color: white;">Send Inquiry</p></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand">
+              <span class="brand-logo"><img src="1015.png" alt="1015 Brilliant Minds logo"></span>
+              <strong>1015 Brilliant Minds Inc.</strong>
+            </a>
+            <p>DMW-licensed recruitment assistance and applicant guidance for overseas opportunities.</p>
+          </div>
+          <div class="quick-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#deployment">Deployment</a>
+            <a href="#jobs">Jobs</a>
+          </div>
+          <div class="footer-contact">
+            <strong>
+Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000  </strong>
+            <a href="mailto:brilliantmindsinc1015@gmail.com" style="color:#fff; text-decoration:none;">brilliantmindsinc1015@gmail.com</a>
+          </div>
+        </div>
+        <div style="margin-top:18px;color:#fff;font-size:0.95rem;text-align:center;">© 2026 1015 Brilliant Minds Inc. All rights reserved.</div>
+      </footer>
+
+      <button class="top-button" aria-label="Scroll to top">↑</button>
+      <button class="chat-button" aria-label="Open chat">
+        💬
+        <span class="notification-dot"></span>
+      </button>
+    </div>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('[data-target]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = document.querySelector(button.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const topButton = document.querySelector('.top-button');
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const form = document.getElementById('inquiryForm');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const values = Object.fromEntries(data.entries());
+      alert(`Inquiry submitted successfully!\n\nName: ${values.name}\nEmail: ${values.email}\nRole: ${values.role}\nDestination: ${values.destination}`);
+      form.reset();
+    });
+
+    const slides = Array.from(document.querySelectorAll('.hero-slide .slide'));
+    const pill = document.querySelector('.hero-slide .slide-pill');
+    const prevButton = document.querySelector('.hero-slide .prev');
+    const nextButton = document.querySelector('.hero-slide .next');
+    let currentSlide = 0;
+    let slideTimer;
+
+    const updateSlide = (index) => {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      if (pill) pill.textContent = `${index + 1} / ${slides.length}`;
+      currentSlide = index;
+    };
+
+    const showNext = () => updateSlide((currentSlide + 1) % slides.length);
+    const showPrev = () => updateSlide((currentSlide - 1 + slides.length) % slides.length);
+    const startSlideTimer = () => {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(showNext, 4200);
+    };
+
+    if (prevButton && nextButton && slides.length) {
+      prevButton.addEventListener('click', () => {
+        showPrev();
+        startSlideTimer();
+      });
+
+      nextButton.addEventListener('click', () => {
+        showNext();
+        startSlideTimer();
+      });
+
+      startSlideTimer();
+    }
+  </script>
+  
+</body>
+</html>
